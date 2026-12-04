@@ -5,6 +5,10 @@ package-lock.json
 # Generated configs
 backend/configs/*.conf
 
+# Android build
+android/
+*.apk
+
 # OS
 .DS_Store
 Thumbs.db

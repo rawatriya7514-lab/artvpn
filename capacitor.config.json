@@ -1,9 +1,8 @@
 {
   "appId": "com.artvpn.app",
   "appName": "artvpn",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
-    "url": "https://rawatriya7514-lab.github.io/artvpn/",
     "cleartext": true
   },
   "plugins": {
