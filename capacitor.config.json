@@ -1,0 +1,22 @@
+{
+  "appId": "com.artvpn.app",
+  "appName": "artvpn",
+  "webDir": ".",
+  "server": {
+    "url": "https://rawatriya7514-lab.github.io/artvpn/",
+    "cleartext": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#080d1a",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "backgroundColor": "#080d1a",
+      "style": "DARK"
+    }
+  },
+  "bundledWebRuntime": false
+}
