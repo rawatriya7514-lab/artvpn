@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Generated configs
+backend/configs/*.conf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

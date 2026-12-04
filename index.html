@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>artvpn | Secure & Private VPN</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#080d1a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="artvpn" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+<div class="app">
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar" id="sidebar">
+<div class="brand" aria-label="artvpn brand">
+<div class="brand-icon">A</div>
+<div class="brand-text">artvpn</div>
+<div class="brand-sub">Secure VPN</div>
+</div>
+<ul class="nav-links">
+<li>
+<a href="#" class="nav-link active" data-view="home" aria-current="true">
+<span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+</a>
+</li>
+<li>
+<a href="#" class="nav-link" data-view="servers">
+<span class="nav-icon">🌍</span><span class="nav-label">Servers</span>
+</a>
+</li>
+<li>
+<a href="#" class="nav-link" data-view="settings">
+<span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+</a>
+</li>
+</ul>
+<div class="nav-footer">
+<div class="disclaimer-chip">Live WireGuard · real latency</div>
+</div>
+</nav>
+
+<!-- ============ MOBILE TOGGLE ============ -->
+<button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">☰</button>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main class="main-content" id="main-content">
+
+<!-- ============ HOME / CONNECTION VIEW ============ -->
+<section id="view-home" class="view active">
+<header class="view-header">
+<h1 class="view-title">Connection</h1>
+<p class="view-subtitle">Real WireGuard tunnel · live latency · real IP</p>
+</header>
+
+<div class="home-grid">
+<div class="connection-column">
+<div class="connection-card">
+<div class="status-wrap">
+<div class="status-badge disconnected" id="status-badge">
+<span class="status-dot"></span><span id="status-text">Disconnected</span>
+</div>
+</div>
+
+<button class="connect-toggle" id="connect-toggle" aria-pressed="false">
+<span class="toggle-label">Connect</span><span class="toggle-icon">↗</span>
+</button>
+
+<div class="timer-display" id="timer-display" style="display:none;">
+<span class="timer-label">Connected for</span>
+<span id="timer">00:00:00</span>
+</div>
+
+<div class="server-detail-card">
+<div class="detail-row flag-row">
+<div class="server-flag-large" id="conn-flag">🌍</div>
+<div class="flag-text">
+<div id="conn-location" class="loc-name">—</div>
+<div id="conn-region" class="loc-region">No server selected</div>
+</div>
+</div>
+<div class="detail-row ip-row">
+<span class="detail-label">Your IP</span>
+<div class="detail-value" id="conn-ip">Checking…</div>
+<button class="ip-toggle-btn" id="ip-toggle-btn" title="Toggle masked / unmasked IP">👁️</button>
+</div>
+<div class="detail-row ping-row">
+<span class="detail-label">Ping</span>
+<div class="detail-value" id="conn-ping">— ms</div>
+</div>
+<div class="detail-row isp-row">
+<span class="detail-label">ISP</span>
+<div class="detail-value" id="conn-isp">—</div>
+</div>
+</div>
+
+<button class="fastest-btn" id="fastest-btn">
+<span class="fast-icon">⚡</span><span class="fast-label">Fastest Server</span>
+</button>
+
+<!-- WireGuard actions (shown when connected) -->
+<div class="wg-actions" id="wg-actions" style="display:none; margin-top:18px; display:flex; gap:10px; flex-direction:column;">
+<button class="btn-download" id="btn-download-conf">
+<span>⬇️</span> Download WireGuard Config (.conf)
+</button>
+<button class="btn-qr" id="btn-show-qr">
+<span>📷</span> Show QR Code
+</button>
+</div>
+</div>
+</div>
+
+<div class="info-column">
+<div class="info-card">
+<h3 class="info-card-title">Connection Status</h3>
+<div class="status-legend">
+<div class="legend-item"><span class="legend-dot disconnected"></span><span>Disconnected</span></div>
+<div class="legend-item"><span class="legend-dot connecting"></span><span>Connecting…</span></div>
+<div class="legend-item"><span class="legend-dot connected"></span><span>Connected (WireGuard)</span></div>
+</div>
+<p class="info-note">Live WireGuard configs, real-time TCP latency, and real public IP geo-location. Connect to a live backend to tunnel traffic.</p>
+</div>
+
+<div class="info-card quick-stats">
+<h3 class="info-card-title">Quick Stats</h3>
+<div class="stat-row"><span class="stat-label">Servers Available</span><span class="stat-value" id="stat-total">—</span></div>
+<div class="stat-row"><span class="stat-label">Favorites</span><span class="stat-value" id="stat-fav">0</span></div>
+<div class="stat-row"><span class="stat-label">Protocol</span><span class="stat-value" id="stat-proto">WireGuard</span></div>
+<div class="stat-row"><span class="stat-label">Your IP</span><span class="stat-value" id="stat-ip">—</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SERVERS VIEW ============ -->
+<section id="view-servers" class="view">
+<header class="view-header">
+<h1 class="view-title">Server Locations</h1>
+<p class="view-subtitle">Real nodes · live ping · connect directly</p>
+</header>
+
+<div class="toolbar">
+<input type="text" id="server-search" placeholder="Search country or city…" />
+<div class="filter-chips">
+<button class="filter-chip active" data-filter="all">All</button>
+<button class="filter-chip" data-filter="fastest">Fastest (Lowest MS)</button>
+<button class="filter-chip" data-filter="favorites">Favorites</button>
+</div>
+<div class="region-pills">
+<button class="region-pill active" data-region="all">All Regions</button>
+<button class="region-pill" data-region="North America">North America</button>
+<button class="region-pill" data-region="Europe">Europe</button>
+<button class="region-pill" data-region="Asia">Asia</button>
+<button class="region-pill" data-region="Oceania">Oceania</button>
+<button class="region-pill" data-region="South America">South America</button>
+</div>
+<button class="refresh-btn" id="refresh-servers" title="Refresh ping values">🔄 Refresh Ping</button>
+</div>
+
+<div class="country-filter-wrap">
+<button class="country-filter-btn" id="country-filter-btn">Country ▾</button>
+<div class="country-dropdown" id="country-dropdown"></div>
+</div>
+
+<div class="server-list" id="server-list"></div>
+<div class="server-count" id="server-count">0 servers</div>
+</section>
+
+<!-- ============ SETTINGS VIEW ============ -->
+<section id="view-settings" class="view">
+<header class="view-header">
+<h1 class="view-title">Settings</h1>
+<p class="view-subtitle">Configure your VPN preferences</p>
+</header>
+
+<div class="settings-card">
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-name">Auto-Connect</span>
+<span class="setting-desc">Connect automatically on app launch</span>
+</div>
+<label class="toggle-switch"><input type="checkbox" id="toggle-autoconnect"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-name">Kill Switch</span>
+<span class="setting-desc">Block simulated traffic if VPN drops</span>
+</div>
+<label class="toggle-switch"><input type="checkbox" id="toggle-killswitch"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-item">
+<div class="setting-info">
+<span class="setting-name">Split Tunneling</span>
+<span class="setting-desc">Route only selected apps through VPN</span>
+</div>
+<label class="toggle-switch"><input type="checkbox" id="toggle-split"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-item protocol-item">
+<div class="setting-info"><span class="setting-name">Protocol</span><span class="setting-desc">Choose your encryption protocol</span></div>
+<div class="protocol-cards">
+<label class="protocol-card" data-proto="wireguard"><input type="radio" name="protocol" value="wireguard"><div class="proto-inner"><span class="proto-name">WireGuard</span><span class="proto-tag">Recommended</span></div></label>
+<label class="protocol-card" data-proto="openvpn"><input type="radio" name="protocol" value="openvpn"><div class="proto-inner"><span class="proto-name">OpenVPN</span><span class="proto-tag">Classic</span></div></label>
+<label class="protocol-card" data-proto="ikev2"><input type="radio" name="protocol" value="ikev2"><div class="proto-inner"><span class="proto-name">IKEv2</span><span class="proto-tag">Fast Roam</span></div></label>
+</div>
+</div>
+</div>
+
+<div class="disclaimer-card">
+<h3 class="disclaimer-title">⚠️ Live Mode Disclaimer</h3>
+<p>ArtVPN now generates <strong>real WireGuard client configurations</strong> and performs <strong>real TCP latency measurements</strong> against live server endpoints. Public IP / geo-location is fetched from a live service. To tunnel actual traffic, import the downloaded <code>.conf</code> or scan the QR code into the official WireGuard client after connecting. Replace the placeholder IPs/public keys in <code>backend/servers.json</code> with your deployed VPS nodes.</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- ============ QR CODE MODAL ============ -->
+<div class="modal-overlay" id="qr-modal" style="display:none;">
+<div class="modal">
+<div class="modal-header">
+<h3 class="modal-title">WireGuard QR Code</h3>
+<button class="modal-close" id="qr-modal-close">✕</button>
+</div>
+<div class="modal-body">
+<p class="modal-hint">Scan this QR code with the WireGuard app (iOS/Android) to import the tunnel instantly.</p>
+<div class="qr-container" id="qr-container"></div>
+<div class="qr-actions" style="margin-top:14px;">
+<button class="btn-copy-conf" id="btn-copy-conf">📋 Copy Config</button>
+<button class="btn-download-qr" id="btn-download-qr">⬇️ Download Config</button>
+</div>
+</div>
+</div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then((reg) => console.log('artvpn SW registered:', reg.scope))
+    .catch((err) => console.log('artvpn SW register failed:', err));
+}
+</script>
+</body>
+</html>

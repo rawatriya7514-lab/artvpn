@@ -1,0 +1,19 @@
+{
+  "name": "artvpn-backend",
+  "version": "1.0.0",
+  "description": "ArtVPN backend — WireGuard config API, real ping, IP geo-location",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "qrcode": "^1.5.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
